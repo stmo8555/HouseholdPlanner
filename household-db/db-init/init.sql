@@ -170,6 +170,3 @@ AFTER INSERT OR UPDATE OR DELETE
 ON household_product_category
 FOR EACH ROW
 EXECUTE FUNCTION bump_household_version();
-
-
-
