@@ -78,7 +78,6 @@ func (r *Repo) GroceryList(ctx context.Context, groceryListID, hid int) (Grocery
 	return g, err
 }
 
-
 func (r *Repo) GroceryListsStats(ctx context.Context, hid int) (map[int]GroceryListStats, error) {
 	sql := `
 	SELECT
@@ -434,12 +433,16 @@ func (r *Repo) TogglePicked(ctx context.Context, id, householdID int) error {
 
 func (r *Repo) TopProducts(ctx context.Context, householdID int) ([]product.Product, error) {
 	sql := `
+	SELECT id, name, category
+	FROM (
 		SELECT p.id, p.name, p.category
 		FROM groceries_history gh
 		INNER JOIN products p ON gh.product_id=p.id
 		WHERE household_id = $1
 		ORDER BY times_added DESC
-		LIMIT 10;
+		LIMIT 10
+	) top
+	ORDER BY name;
 	`
 
 	rows, err := r.db.Query(ctx, sql, householdID)
